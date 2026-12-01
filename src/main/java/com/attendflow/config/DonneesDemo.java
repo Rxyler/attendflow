@@ -5,7 +5,6 @@ import com.attendflow.repository.ClasseRepository;
 import com.attendflow.repository.MatiereRepository;
 import com.attendflow.repository.NotificationRepository;
 import com.attendflow.repository.ParametreRepository;
-import com.attendflow.repository.SeanceRepository;
 import com.attendflow.repository.UtilisateurRepository;
 import com.attendflow.service.SynchronisationService;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,21 +31,19 @@ public class DonneesDemo implements CommandLineRunner {
     private final UtilisateurRepository utilisateurs;
     private final ClasseRepository classes;
     private final MatiereRepository matieres;
-    private final SeanceRepository seances;
     private final PasswordEncoder encoder;
     private final SynchronisationService synchronisation;
     private final ParametreRepository parametres;
     private final NotificationRepository notifications;
 
     public DonneesDemo(UtilisateurRepository utilisateurs, ClasseRepository classes, MatiereRepository matieres,
-                       SeanceRepository seances, PasswordEncoder encoder, SynchronisationService synchronisation,
+                       PasswordEncoder encoder, SynchronisationService synchronisation,
                        ParametreRepository parametres, NotificationRepository notifications) {
         this.parametres = parametres;
         this.notifications = notifications;
         this.utilisateurs = utilisateurs;
         this.classes = classes;
         this.matieres = matieres;
-        this.seances = seances;
         this.encoder = encoder;
         this.synchronisation = synchronisation;
     }
@@ -92,7 +89,7 @@ public class DonneesDemo implements CommandLineRunner {
 
         if (parametres.count() == 0) parametres.save(new Parametre());
 
-        if (seances.count() == 0) synchronisation.synchroniser(null);
+        synchronisation.synchroniser(null);
         remplacerMotsDePassePublics();
     }
 
